@@ -1,0 +1,372 @@
+/* ==========================================================
+   Christian Rey B. Sanico | Portfolio
+   Table of contents
+   1. Variables & reset
+   2. Layout
+   3. Hero & navigation
+   4. Sections & cards
+   5. Skills & chips
+   6. Gallery (events & certificates)
+   7. Contact
+   8. Image viewer (dialog) & footer
+   9. Responsive & accessibility
+   ========================================================== */
+
+
+/* ---------- 1. Variables & reset ---------- */
+:root {
+  --bg: #07080f;
+  --card: #11131f;
+  --card-light: #171a2b;
+  --fg: #f1f3fb;
+  --muted: #a3a9c2;
+  --line: #262a3f;
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  font: 16px/1.65 Inter, system-ui, sans-serif;
+  background:
+    radial-gradient(700px 500px at 85% 0, rgba(139, 92, 246, .28), transparent 70%),
+    radial-gradient(600px 500px at 0 35%, rgba(34, 211, 238, .16), transparent 70%),
+    var(--bg);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p { margin: 0; max-width: 65ch; }
+img { max-width: 100%; }
+[hidden]:not([hidden="until-found" i]) { display: none !important; }
+
+
+/* ---------- 2. Layout ---------- */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+
+/* ---------- 3. Hero & navigation ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 40px;
+  padding-block: 72px;
+}
+
+.hero-text { flex: 1 1 360px; min-width: 0; }
+
+.hero h1 {
+  font-size: clamp(2.8rem, 9vw, 5.4rem);
+  letter-spacing: -.03em;
+}
+
+.hero h1 span {
+  display: block;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.role {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.nav a {
+  padding: 8px 20px;
+  color: var(--fg);
+  font-size: .9rem;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  transition: .2s;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(34, 211, 238, .35);
+}
+
+/* Profile picture with rotating gradient ring */
+.avatar-ring {
+  position: relative;
+  width: min(300px, 75vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+.avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--violet), var(--cyan), transparent 70%, var(--violet));
+  box-shadow: 0 0 70px rgba(139, 92, 246, .45);
+  animation: spin 7s linear infinite;
+}
+
+.photo {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  object-fit: cover;
+  object-position: 50% 25%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@keyframes spin { to { transform: rotate(1turn); } }
+
+
+/* ---------- 4. Sections & cards ---------- */
+h2 {
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+}
+
+.info-section { scroll-margin-top: 24px; }
+
+/* Cards inside the bento grid (About, Education, Skills, Project) */
+.bento section,
+.gallery-item {
+  background: linear-gradient(160deg, var(--card-light), var(--card));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.bento section { padding: 28px; }
+
+#about,
+#education,
+#skills,
+#project { padding-block: 38px 24px; }
+
+.info-card {
+  padding: 24px;
+  background: linear-gradient(160deg, var(--card-light), var(--card));
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+.info-card h3 {
+  margin-bottom: 10px;
+  color: var(--fg);
+  font-size: 1.15rem;
+}
+
+.muted {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.note {
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+/* Capstone project */
+.project h3 {
+  margin-bottom: 10px;
+  color: var(--cyan);
+  font-size: 2.6rem;
+}
+
+#project p { color: var(--muted); }
+
+/* Spacing for the sections below the bento grid */
+#events { padding-block: 64px 0; }
+#certificates { padding-block: 64px; }
+#contact { padding-block: 40px 56px; }
+
+
+/* ---------- 5. Skills & chips ---------- */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.chips span {
+  display: inline-flex;
+  padding: 7px 12px;
+  color: var(--fg);
+  font-size: .9rem;
+  background: #0b0e19;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+}
+
+
+/* ---------- 6. Gallery (events & certificates) ---------- */
+.gallery-item {
+  margin: 0;
+  padding: 10px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px);
+  border-color: var(--violet);
+  box-shadow: 0 18px 40px rgba(139, 92, 246, .3);
+}
+
+.gallery-item button {
+  all: unset;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.gallery-item button:focus-visible { outline: 3px solid var(--cyan); }
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Event photo: wide frame, fills the space */
+.gallery-item.event button { aspect-ratio: 16 / 9; }
+.gallery-item.event img { object-fit: cover; }
+
+.gallery-item figcaption { padding: 16px 8px 8px; }
+
+.gallery-item figcaption h3 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.gallery-item figcaption p {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+
+/* ---------- 7. Contact ---------- */
+.contact-section h2 { margin-bottom: 12px; }
+
+.contact-list {
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+  padding: 24px;
+  background: linear-gradient(160deg, var(--card-light), var(--card));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.contact-list p { overflow-wrap: anywhere; }
+.contact-list strong { color: var(--fg); }
+
+.contact-list a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.contact-list a:hover,
+.contact-list a:focus-visible { text-decoration: underline; }
+
+
+/* ---------- 8. Image viewer (dialog) & footer ---------- */
+dialog {
+  max-width: min(94vw, 900px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  cursor: zoom-out;
+}
+
+dialog img {
+  display: block;
+  width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+dialog::backdrop { background: rgba(2, 3, 8, .88); }
+
+footer {
+  padding-block: 28px;
+  color: var(--muted);
+  font-size: .9rem;
+  border-top: 1px solid var(--line);
+}
+
+
+/* ---------- 9. Responsive & accessibility ---------- */
+@media (max-width: 600px) {
+  .hero { gap: 26px; padding-block: 48px; }
+  .hero-text { flex-basis: 100%; }
+  .nav { gap: 8px; }
+  .nav a { padding: 7px 12px; font-size: .82rem; }
+  .info-card { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .avatar-ring::before { animation: none; }
+  .gallery-item { transition: none; }
+}
